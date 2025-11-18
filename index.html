@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC 長篇閱讀練習</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8d0e0; /* 淡粉色背景 */
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #3a3a3a;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .question-container {
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            line-height: 1.5;
+        }
+
+        button.option {
+            display: block;
+            margin: 10px;
+            padding: 10px;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+
+        button.option:hover {
+            background-color: #45a049;
+        }
+
+        button.selected {
+            background-color: #2e8b57; /* 選擇答案後按鈕變成深綠色 */
+        }
+
+        button#start-test {
+            padding: 15px 30px;
+            background-color: #007bff;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button#start-test:hover {
+            background-color: #0056b3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #test-results p {
+            font-size: 18px;
+        }
+
+        #analysis-container {
+            margin-top: 30px;
+        }
+
+        #analysis-details {
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TOEIC 長篇閱讀練習</h1>
+            <p>幫助你達到 TOEIC 700 分！</p>
+        </header>
+
+        <section id="mock-test">
+            <h2>模擬考 - TOEIC 長篇閱讀克漏字選擇題</h2>
+            <button id="start-test" onclick="startMockTest()">開始模擬考</button>
+            <div id="test-container" class="hidden">
+                <div id="question-container"></div>
+                <button id="next-question" onclick="nextQuestion()">下一題</button>
+            </div>
+
+            <div id="test-results" class="hidden">
+                <h3>測驗結果</h3>
+                <p id="correct-answers">正確答案：0</p>
+                <p id="incorrect-answers">錯誤答案：0</p>
+                <button onclick="showAnalysis()">查看解析</button>
+            </div>
+        </section>
+
+        <section id="analysis">
+            <div id="analysis-container" class="hidden">
+                <h2>解析與建議</h2>
+                <div id="analysis-details"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 模擬考題與答案設定（辦公室常用英語，多益700分以上）
+        const questions = [
+            {
+                text: "The manager asked the team to __________ the report by the end of the day. It’s important for everyone to meet the deadline.",
+                options: ["a. complete", "b. completing", "c. completes", "d. completed"],
+                correctAnswer: "a",
+                explanation: "The correct answer is 'complete' because it is the base form of the verb used in the sentence."
+            },
+            {
+                text: "Can you please __________ the presentation slides for tomorrow's meeting? We need to finalize everything today.",
+                options: ["a. review", "b. reviewed", "c. reviewing", "d. reviews"],
+                correctAnswer: "a",
+                explanation: "The correct answer is 'review' because it is the base form of the verb needed to make a request in this context."
+            },
+            {
+                text: "The meeting was rescheduled due to a __________ in the conference room. We will meet at 3 PM instead.",
+                options: ["a. conflict", "b. conflicted", "c. conflicting", "d. conflicts"],
+                correctAnswer: "a",
+                explanation: "The correct answer is 'conflict' b
